@@ -30,7 +30,7 @@ Those are full vulnerability scanners that probe for known CVEs, test network se
 
 ### What's the relationship to CIS Benchmarks?
 
-WinPosture maps many of its checks to specific CIS Microsoft Windows Benchmark control IDs. These references are approximate and based on v3.0.0 of the CIS Windows 11 Enterprise Benchmark. They should not be treated as a formal compliance certification — always verify against the current official benchmark for your specific OS version and edition.
+WinPosture maps many of its checks to specific CIS Microsoft Windows Benchmark control IDs. WinPosture automatically selects the correct version at scan time: CIS Microsoft Windows 11 Enterprise Benchmark v5.0.0 for Windows 11/Server 2022, and CIS Microsoft Windows 10 Enterprise Benchmark v4.0.0 for Windows 10/Server 2019. These references are approximate. They should not be treated as a formal compliance certification — always verify against the current official benchmark for your specific OS version and edition.
 
 ### Can I use WinPosture commercially / at work / for clients?
 

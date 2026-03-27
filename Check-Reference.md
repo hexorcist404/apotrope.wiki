@@ -1,6 +1,6 @@
 # Check Reference
 
-WinPosture performs **27 individual checks** across **14 categories**. This page documents every check: what it examines, why it matters, how it's scored, and the CIS Benchmark control it maps to (where applicable).
+WinPosture performs **53+ individual checks** across **14 categories**. This page documents every check: what it examines, why it matters, how it's scored, and the CIS Benchmark control it maps to (where applicable).
 
 Checks marked with 🔒 require **Administrator** privileges. When running without admin, these checks are skipped and an INFO result is recorded instead.
 
@@ -29,9 +29,9 @@ Verifies that real-time malware protection is active and current. On unmanaged w
 
 | Check Name | Severity | CIS Reference | What It Verifies |
 |------------|----------|---------------|------------------|
-| Defender Real-Time Protection | CRITICAL | CIS 10.1 | Windows Defender (or another AV) has real-time protection enabled |
-| Defender Signature Age | HIGH | CIS 10.2 | Antivirus definitions are no more than 7 days old |
-| Defender Tamper Protection | MEDIUM | CIS 10.3 | Tamper protection is enabled (prevents malware from disabling Defender) |
+| Defender Real-Time Protection | CRITICAL | CIS 18.10.42.10.3 / Win10: 18.10.43.10.3 | Windows Defender (or another AV) has real-time protection enabled |
+| Defender Signature Age | HIGH | CIS 18.10.42.14 / Win10: 18.10.43.14 | Antivirus definitions are no more than 7 days old |
+| Defender Tamper Protection | MEDIUM | -- | Tamper protection is enabled (prevents malware from disabling Defender) |
 
 **How it works:** Uses `Get-MpComputerStatus` for Defender status, and falls back to `SecurityCenter2` WMI namespace to detect third-party AV products. No real-time protection is a CRITICAL failure.
 
@@ -43,9 +43,9 @@ Checks whether Windows Updates are being installed regularly. Unpatched systems 
 
 | Check Name | Severity | CIS Reference | What It Verifies |
 |------------|----------|---------------|------------------|
-| Last Windows Update | CRITICAL / HIGH | CIS 18.9.101.2 | A hotfix has been installed within the last 30 days (WARN) or 60 days (FAIL) |
-| Windows Update Service | HIGH | CIS 18.9.101.1 | The `wuauserv` service is running |
-| Pending Windows Updates | MEDIUM | CIS 18.9.101.2 | Count of available but uninstalled updates |
+| Last Windows Update | CRITICAL / HIGH | CIS 18.10.94.2.1 / Win10: 18.10.93.2.1 | A hotfix has been installed within the last 30 days (WARN) or 60 days (FAIL) |
+| Windows Update Service | HIGH | CIS 18.10.94.2.1 / Win10: 18.10.93.2.1 | The `wuauserv` service is running |
+| Pending Windows Updates | MEDIUM | CIS 18.10.94.2.1 / Win10: 18.10.93.2.1 | Count of available but uninstalled updates |
 
 **Thresholds** (configurable via profiles):
 - WARN if no updates in 30 days (override: `max_update_age_warn`)
@@ -61,7 +61,7 @@ Checks BitLocker drive encryption status. An unencrypted laptop is a data breach
 
 | Check Name | Severity | CIS Reference | What It Verifies |
 |------------|----------|---------------|------------------|
-| BitLocker — [drive letter] | HIGH (OS drive) / MEDIUM (data drives) | CIS 18.9.11.1.1 | BitLocker encryption is active and protection is on for each fixed drive |
+| BitLocker — [drive letter] | HIGH (OS drive) / MEDIUM (data drives) | CIS 18.10.10 | BitLocker encryption is active and protection is on for each fixed drive |
 
 **Requires Administrator.** Uses `Get-BitLockerVolume`. Without admin, a single INFO result is returned noting the check was skipped.
 
@@ -77,7 +77,7 @@ Examines local user accounts and password policies. Default or weak account conf
 |------------|----------|---------------|------------------|
 | Guest Account | HIGH | CIS 2.3.1.1 | Built-in Guest account is disabled |
 | Built-in Administrator Account | MEDIUM | CIS 2.3.1.3 | Built-in Administrator account status |
-| Local Administrators | MEDIUM | CIS 2.3.1.4 | Number of accounts in the local Administrators group (warns if >2) |
+| Local Administrators | MEDIUM | -- | Number of accounts in the local Administrators group (warns if >2) |
 | Password Policy — Minimum Length | HIGH | CIS 1.1.4 | Minimum password length is at least 8 characters (FAIL) or 12 (WARN) |
 | Password Policy — Account Lockout | MEDIUM | CIS 1.2.1 | Account lockout threshold is configured |
 | Password Policy — Complexity | MEDIUM | CIS 1.1.5 | Password complexity requirements are enabled |
@@ -106,7 +106,7 @@ Examines network exposure: listening ports and protocol configurations that expa
 | Check Name | Severity | CIS Reference | What It Verifies |
 |------------|----------|---------------|------------------|
 | Listening Ports | CRITICAL–MEDIUM | — | Flags risky listening ports: Telnet (23), FTP (21), TFTP (69), RDP (3389) |
-| LLMNR Disabled | MEDIUM | CIS 18.5.4.2 | Link-Local Multicast Name Resolution is disabled (prevents poisoning attacks) |
+| LLMNR Disabled | MEDIUM | CIS 18.6.4.4 | Link-Local Multicast Name Resolution is disabled (prevents poisoning attacks) |
 | NetBIOS Status | LOW | — | NetBIOS over TCP/IP configuration per adapter |
 | IPv6 Status | INFO | — | Whether IPv6 is active on any adapter |
 
@@ -133,9 +133,9 @@ Checks SMB server configuration. SMBv1 is the protocol that made WannaCry and Et
 
 | Check Name | Severity | CIS Reference | What It Verifies |
 |------------|----------|---------------|------------------|
-| SMBv1 Disabled | CRITICAL | CIS 18.4.11.2 | SMBv1 protocol is disabled |
-| SMB Signing Required | HIGH | CIS 2.3.8.3 | SMB signing is enforced (prevents relay attacks) |
-| SMB Encryption | MEDIUM | CIS 2.3.8.5 | SMB encryption is enabled |
+| SMBv1 Disabled | CRITICAL | CIS 18.4.2 | SMBv1 protocol is disabled |
+| SMB Signing Required | HIGH | CIS 2.3.9.2 | SMB signing is enforced (prevents relay attacks) |
+| SMB Encryption | MEDIUM | CIS 18.6.8.7 (Win11 only) | SMB encryption is enabled |
 
 **Requires Administrator.** Uses `Get-SmbServerConfiguration`.
 
@@ -147,9 +147,9 @@ Checks Remote Desktop Protocol configuration. RDP is the most commonly brute-for
 
 | Check Name | Severity | CIS Reference | What It Verifies |
 |------------|----------|---------------|------------------|
-| RDP Enabled | MEDIUM | CIS 18.9.59.2.1 | Whether Remote Desktop is enabled (informational if disabled) |
-| RDP Network Level Authentication | HIGH | CIS 18.9.59.2.2 | NLA is required for RDP connections (only checked if RDP is enabled) |
-| RDP Port | LOW | CIS 18.9.59.2.3 | Whether RDP is using the default port 3389 (only checked if RDP is enabled) |
+| RDP Enabled | MEDIUM | CIS 18.10.57.3.2.1 | Whether Remote Desktop is enabled (informational if disabled) |
+| RDP Network Level Authentication | HIGH | CIS 18.10.57.3.9.4 | NLA is required for RDP connections (only checked if RDP is enabled) |
+| RDP Port | LOW | -- | Whether RDP is using the default port 3389 (only checked if RDP is enabled) |
 
 **How it works:** Reads Terminal Server registry keys in a single PowerShell call. NLA and port checks are only performed when RDP is found to be enabled.
 
@@ -161,10 +161,10 @@ Checks User Account Control configuration. UAC is the last line of defense betwe
 
 | Check Name | Severity | CIS Reference | What It Verifies |
 |------------|----------|---------------|------------------|
-| UAC Enabled | CRITICAL | CIS 2.3.17.1 | UAC is enabled (EnableLUA = 1) |
+| UAC Enabled | CRITICAL | CIS 2.3.17.6 | UAC is enabled (EnableLUA = 1) |
 | UAC Admin Consent Behavior | HIGH | CIS 2.3.17.2 | Admin elevation prompts are not set to "elevate without prompting" |
-| UAC Secure Desktop | MEDIUM | CIS 2.3.17.4 | Elevation prompts appear on the secure desktop |
-| UAC Standard User Behavior | LOW | CIS 2.3.17.5 | Standard user elevation request behavior |
+| UAC Secure Desktop | MEDIUM | CIS 2.3.17.7 | Elevation prompts appear on the secure desktop |
+| UAC Standard User Behavior | LOW | CIS 2.3.17.3 | Standard user elevation request behavior |
 
 **How it works:** Reads UAC registry values from `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System`.
 
@@ -176,11 +176,11 @@ Checks PowerShell security configuration. PowerShell is the most commonly abused
 
 | Check Name | Severity | CIS Reference | What It Verifies |
 |------------|----------|---------------|------------------|
-| PowerShell Execution Policy | MEDIUM | CIS 18.9.95.2 | Execution policy is not Bypass or Unrestricted |
-| PowerShell Script Block Logging | HIGH | CIS 18.9.95.1.2 | Script block logging is enabled (records full command content) |
-| PowerShell Module Logging | MEDIUM | CIS 18.9.95.1.1 | Module logging is enabled |
-| PowerShell Constrained Language Mode | LOW | CIS 18.9.95.3 | Whether constrained language mode is active |
-| PowerShell v2 | MEDIUM | CIS 18.9.95.4 | PowerShell v2 feature is disabled (v2 bypasses all modern logging) |
+| PowerShell Execution Policy | MEDIUM | -- | Execution policy is not Bypass or Unrestricted |
+| PowerShell Script Block Logging | HIGH | CIS 18.10.88.1 / Win10: 18.10.87.1 | Script block logging is enabled (records full command content) |
+| PowerShell Module Logging | MEDIUM | -- | Module logging is enabled |
+| PowerShell Constrained Language Mode | LOW | -- | Whether constrained language mode is active |
+| PowerShell v2 | MEDIUM | -- | PowerShell v2 feature is disabled (v2 bypasses all modern logging) |
 
 **How it works:** Uses `Get-ExecutionPolicy`, registry reads for logging policies, `$ExecutionContext.SessionState.LanguageMode` for CLM, and `Get-WindowsOptionalFeature` for PSv2.
 
@@ -195,8 +195,8 @@ Gathers system-level information and checks whether the OS build is still suppor
 | OS Version / Build | HIGH | — | OS build number is mapped to a known release; FAIL if past end-of-support |
 | System Uptime | MEDIUM | — | WARN if uptime exceeds 30 days (suggests missed patch reboots) |
 | Domain / Workgroup | INFO | — | Whether the machine is domain-joined or in a workgroup |
-| Secure Boot | MEDIUM | CIS 18.9.11.2 | Secure Boot is enabled |
-| TPM Status | MEDIUM | CIS 18.9.11.3 | TPM is present and active |
+| Secure Boot | MEDIUM | CIS 18.10.10.2.2 | Secure Boot is enabled |
+| TPM Status | MEDIUM | -- | TPM is present and active |
 
 **How it works:** Uses `Get-CimInstance Win32_OperatingSystem`, the build number is matched against a hardcoded end-of-life lookup table sourced from Microsoft's release health page.
 
@@ -208,9 +208,9 @@ Catches common hardening gaps that don't fit neatly into other categories.
 
 | Check Name | Severity | CIS Reference | What It Verifies |
 |------------|----------|---------------|------------------|
-| AutoPlay Disabled | MEDIUM | CIS 18.9.8.2 | AutoPlay is disabled for removable media |
-| WinRM Status | MEDIUM | CIS 18.9.102.1 | Windows Remote Management service status |
-| Speculative Execution Mitigations | MEDIUM | CIS 18.3.5 | Spectre/Meltdown registry mitigations are in place |
+| AutoPlay Disabled | MEDIUM | CIS 18.10.8.3 | AutoPlay is disabled for removable media |
+| WinRM Status | MEDIUM | CIS 18.10.90.2.2 / Win10: 18.10.89.2.2 | Windows Remote Management service status |
+| Speculative Execution Mitigations | MEDIUM | -- | Spectre/Meltdown registry mitigations are in place |
 | Audit Policy | MEDIUM | CIS 17.1.1 | Key security audit subcategories are configured for success/failure logging |
 | Screen Lock | LOW | — | Screen saver is password-protected with a reasonable timeout |
 
@@ -218,6 +218,13 @@ Catches common hardening gaps that don't fit neatly into other categories.
 
 ## CIS Benchmark Mapping
 
-Many checks include a `cis_reference` field that maps to a specific control in the [CIS Microsoft Windows 11 Enterprise Benchmark v3.0.0](https://www.cisecurity.org/benchmark/microsoft_windows_desktop). These references are approximate — always verify against the current official benchmark for your specific OS version and edition before use in a formal compliance assessment.
+Checks that include a `cis_reference` field map to a specific control in the CIS Microsoft Windows Benchmark. WinPosture automatically selects the correct benchmark version at scan time:
+
+- **Windows 11 / Server 2022** -> CIS Microsoft Windows 11 Enterprise Benchmark **v5.0.0**
+- **Windows 10 / Server 2019** -> CIS Microsoft Windows 10 Enterprise Benchmark **v4.0.0**
+
+The OS is detected from the build number: builds below 22000 are treated as Windows 10; builds 22000 and above are Windows 11. Between v4.0.0 and v5.0.0, several Administrative Template sections were renumbered (notably Defender moved from 18.10.43 to 18.10.42, PowerShell from 18.10.87 to 18.10.88, WinRM from 18.10.89 to 18.10.90, and Windows Update from 18.10.93 to 18.10.94).
+
+These references are approximate -- always verify against the current official benchmark for your specific OS version and edition before use in a formal compliance assessment.
 
 CIS references appear in the JSON report, HTML report detailed findings, and verbose terminal output.
