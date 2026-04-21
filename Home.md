@@ -25,7 +25,7 @@ No cloud connectivity required. No installation needed. No system changes made. 
 
 ## At a Glance
 
-- **Version:** 0.1.0
+- **Version:** 0.1.2
 - **License:** MIT
 - **Python:** 3.12+
 - **Platforms:** Windows 10, Windows 11, Windows Server 2019, Windows Server 2022
