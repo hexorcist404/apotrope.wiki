@@ -1,8 +1,8 @@
-# WinPosture Wiki
+# Apotrope Wiki
 
-Welcome to the WinPosture wiki — the documentation hub for the **portable Windows security posture auditor**.
+Welcome to the Apotrope wiki — the documentation hub for the **portable Windows security posture auditor**.
 
-WinPosture is a single-command tool that scans a Windows machine's security configuration and produces a scored report with plain-English remediation advice. Think of it like a health checkup for your PC's security settings: it examines firewall rules, antivirus status, encryption, password policies, and dozens of other configuration points, then gives you a letter grade and tells you exactly what to fix.
+Apotrope is a single-command tool that scans a Windows machine's security configuration and produces a scored report with plain-English remediation advice. Think of it like a health checkup for your PC's security settings: it examines firewall rules, antivirus status, encryption, password policies, and dozens of other configuration points, then gives you a letter grade and tells you exactly what to fix.
 
 No cloud connectivity required. No installation needed. No system changes made. Drop it on a USB drive, run it, and get answers.
 
@@ -25,7 +25,7 @@ No cloud connectivity required. No installation needed. No system changes made. 
 
 ## At a Glance
 
-- **Version:** 0.1.2
+- **Version:** 0.1.6
 - **License:** MIT
 - **Python:** 3.12+
 - **Platforms:** Windows 10, Windows 11, Windows Server 2019, Windows Server 2022
@@ -46,6 +46,6 @@ No cloud connectivity required. No installation needed. No system changes made. 
 
 ## Authorized Use Notice
 
-> **WinPosture is a READ-ONLY auditing tool.** It does not modify any system settings, write to the registry, or make network connections. All data stays on the machine being audited.
+> **Apotrope is a READ-ONLY auditing tool.** It does not modify any system settings, write to the registry, or make network connections. All data stays on the machine being audited.
 >
-> **Only run WinPosture on systems you own or have explicit written authorization to audit.** Unauthorized use may violate computer fraud laws in your jurisdiction.
+> **Only run Apotrope on systems you own or have explicit written authorization to audit.** Unauthorized use may violate computer fraud laws in your jurisdiction.

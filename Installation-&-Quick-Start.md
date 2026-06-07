@@ -1,6 +1,6 @@
 # Installation & Quick Start
 
-WinPosture can be installed in two ways: as a standalone `.exe` (no Python required) or via `pip` for Python users.
+Apotrope can be installed in two ways: as a standalone `.exe` (no Python required) or via `pip` for Python users.
 
 ---
 
@@ -8,7 +8,7 @@ WinPosture can be installed in two ways: as a standalone `.exe` (no Python requi
 
 This is the fastest path. No Python installation needed.
 
-1. Download `winposture.exe` from the [Releases](https://github.com/hexorcist404/winposture/releases) page
+1. Download `apotrope.exe` from the [Releases](https://github.com/hexorcist404/apotrope/releases) page
 2. Open a terminal (**Command Prompt** or **PowerShell**) as **Administrator** for full results
    (Right-click the Start button → *Terminal (Admin)* or search for *cmd* → *Run as administrator*)
 3. Navigate to the folder where you saved the file — for example, if it's in Downloads:
@@ -20,7 +20,7 @@ cd %USERPROFILE%\Downloads
 4. Run:
 
 ```
-winposture.exe
+apotrope.exe
 ```
 
 That's it. You'll see a scored security report in your terminal within seconds.
@@ -28,12 +28,12 @@ That's it. You'll see a scored security report in your terminal within seconds.
 To also generate an HTML report you can share or print:
 
 ```
-winposture.exe --html report.html
+apotrope.exe --html report.html
 ```
 
 ### Why Run as Administrator?
 
-Some checks (BitLocker encryption, SMB server configuration) require elevated privileges to query. WinPosture works without admin — it just skips those checks and tells you what it couldn't assess. Think of it like a doctor visit where you declined the blood draw: you still get a checkup, but some results are marked "not tested."
+Some checks (BitLocker encryption, SMB server configuration) require elevated privileges to query. Apotrope works without admin — it just skips those checks and tells you what it couldn't assess. Think of it like a doctor visit where you declined the blood draw: you still get a checkup, but some results are marked "not tested."
 
 If you run without admin, you'll see a warning banner at the top:
 
@@ -50,22 +50,22 @@ If you run without admin, you'll see a warning banner at the top:
 Requires **Python 3.12+** and a **Windows** machine.
 
 ```bash
-pip install winposture
+pip install apotrope
 ```
 
 Then run:
 
 ```bash
-winposture
+apotrope
 ```
 
 ### Install from Source (for development)
 
 ```bash
-git clone https://github.com/hexorcist404/winposture.git
-cd winposture
+git clone https://github.com/hexorcist404/apotrope.git
+cd apotrope
 pip install -e ".[dev]"
-winposture
+apotrope
 ```
 
 The `[dev]` extra installs `pytest` and `pytest-cov` for running tests.
@@ -88,7 +88,7 @@ pip install pyinstaller pillow
 python build.py
 ```
 
-The executable will be at `dist/winposture.exe`. To build without the custom shield icon:
+The executable will be at `dist/apotrope.exe`. To build without the custom shield icon:
 
 ```bash
 python build.py --no-icon
@@ -105,7 +105,7 @@ The resulting `.exe` is fully self-contained — all dependencies (Rich, Jinja2,
 | **OS** | Windows 10, Windows 11, Windows Server 2019, Windows Server 2022 |
 | **Python** (pip install only) | 3.12 or newer |
 | **Privileges** | Standard user (limited scan) or Administrator (full scan) |
-| **Network** | Not required — WinPosture runs entirely offline |
+| **Network** | Not required — Apotrope runs entirely offline |
 | **Disk space** | ~15 MB for the standalone `.exe` |
 
 ---
@@ -115,19 +115,19 @@ The resulting `.exe` is fully self-contained — all dependencies (Rich, Jinja2,
 After installation, a quick smoke test:
 
 ```bash
-winposture --version
+apotrope --version
 ```
 
 Should output:
 
 ```
-winposture 0.1.2
+apotrope 0.1.6
 ```
 
 To see what checks would run without actually executing them:
 
 ```bash
-winposture --dry-run
+apotrope --dry-run
 ```
 
 This lists all discovered check modules and exits.
@@ -136,7 +136,7 @@ This lists all discovered check modules and exits.
 
 ## Exit Codes
 
-WinPosture uses exit codes so you can integrate it into scripts and automation:
+Apotrope uses exit codes so you can integrate it into scripts and automation:
 
 | Exit Code | Meaning |
 |-----------|---------|

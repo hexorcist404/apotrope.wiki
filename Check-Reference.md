@@ -1,6 +1,6 @@
 # Check Reference
 
-WinPosture performs **53+ individual checks** across **14 categories**. This page documents every check: what it examines, why it matters, how it's scored, and the CIS Benchmark control it maps to (where applicable).
+Apotrope performs **53+ individual checks** across **14 categories**. This page documents every check: what it examines, why it matters, how it's scored, and the CIS Benchmark control it maps to (where applicable).
 
 Checks marked with 🔒 require **Administrator** privileges. When running without admin, these checks are skipped and an INFO result is recorded instead.
 
@@ -218,7 +218,7 @@ Catches common hardening gaps that don't fit neatly into other categories.
 
 ## CIS Benchmark Mapping
 
-Checks that include a `cis_reference` field map to a specific control in the CIS Microsoft Windows Benchmark. WinPosture automatically selects the correct benchmark version at scan time:
+Checks that include a `cis_reference` field map to a specific control in the CIS Microsoft Windows Benchmark. Apotrope automatically selects the correct benchmark version at scan time:
 
 - **Windows 11 / Server 2022** -> CIS Microsoft Windows 11 Enterprise Benchmark **v5.0.0**
 - **Windows 10 / Server 2019** -> CIS Microsoft Windows 10 Enterprise Benchmark **v4.0.0**

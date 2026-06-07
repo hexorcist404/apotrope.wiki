@@ -1,6 +1,6 @@
 # Architecture & Developer Docs
 
-This page explains how WinPosture is structured internally — the data flow, module system, and key design decisions. If you want to understand the codebase, add a new check, or debug an issue, start here.
+This page explains how Apotrope is structured internally — the data flow, module system, and key design decisions. If you want to understand the codebase, add a new check, or debug an issue, start here.
 
 ---
 
@@ -41,17 +41,17 @@ The key insight is that check modules are completely independent of each other a
 ## Project Structure
 
 ```
-winposture/
-├── src/winposture/
+apotrope/
+├── src/apotrope/
 │   ├── __init__.py          # Package init, __version__
-│   ├── __main__.py          # Entry point: python -m winposture
+│   ├── __main__.py          # Entry point: python -m apotrope
 │   ├── cli.py               # Argument parsing, main() orchestration
 │   ├── scanner.py           # Module discovery, run orchestration, error handling
 │   ├── reporter.py          # Terminal (Rich), HTML (Jinja2), and JSON output
 │   ├── scoring.py           # Score calculation, grade assignment
 │   ├── models.py            # CheckResult, AuditReport, Status, Severity enums
 │   ├── utils.py             # PowerShell runner, registry reader, WMI helper, is_admin()
-│   ├── exceptions.py        # WinPostureError base exception
+│   ├── exceptions.py        # ApotropeError base exception
 │   ├── compare.py           # Baseline save/load and scan diffing
 │   ├── profile.py           # TOML profile loading and parsing
 │   ├── cis_map.py           # CIS Benchmark control ID lookup by check name
@@ -177,8 +177,8 @@ Every file in `checks/` follows the same contract. The scanner auto-discovers mo
 Every check module follows this general shape:
 
 ```python
-from winposture.models import CheckResult, Severity, Status
-from winposture.utils import run_powershell_json
+from apotrope.models import CheckResult, Severity, Status
+from apotrope.utils import run_powershell_json
 
 CATEGORY = "MyCategory"
 # REQUIRES_ADMIN = True  # uncomment if elevation is needed
@@ -186,7 +186,7 @@ CATEGORY = "MyCategory"
 def run() -> list[CheckResult]:
     try:
         data = run_powershell_json("some PowerShell command")
-    except WinPostureError as exc:
+    except ApotropeError as exc:
         return [CheckResult(
             category=CATEGORY,
             check_name="My Check",
@@ -212,7 +212,7 @@ All system interaction goes through `utils.py`. Check modules never call `subpro
 
 ### Key functions
 
-**`run_powershell(command, timeout=30) -> str`** — Runs a PowerShell command and returns stdout. Raises `WinPostureError` on non-zero exit, timeout, or if `powershell.exe` isn't found.
+**`run_powershell(command, timeout=30) -> str`** — Runs a PowerShell command and returns stdout. Raises `ApotropeError` on non-zero exit, timeout, or if `powershell.exe` isn't found.
 
 **`run_powershell_json(command, timeout=30) -> dict | list`** — Runs a command whose output is JSON (the command must pipe through `ConvertTo-Json`), parses it, and returns the parsed Python object.
 
@@ -337,5 +337,5 @@ pytest tests/ -q
 Run with coverage:
 
 ```bash
-pytest tests/ --cov=src/winposture --cov-report=term-missing
+pytest tests/ --cov=src/apotrope --cov-report=term-missing
 ```

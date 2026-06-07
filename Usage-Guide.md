@@ -7,10 +7,10 @@ This page covers every CLI flag, common workflows, custom profiles, and baseline
 ## Command Syntax
 
 ```
-winposture [OPTIONS]
+apotrope [OPTIONS]
 ```
 
-All options are optional. Running `winposture` with no arguments performs a full audit and displays the results in the terminal.
+All options are optional. Running `apotrope` with no arguments performs a full audit and displays the results in the terminal.
 
 ---
 
@@ -25,6 +25,7 @@ All options are optional. Running `winposture` with no arguments performs a full
 | `--profile` | `FILE` | Load a custom check profile from a TOML file |
 | `--category` | `CATS` | Comma-separated list of categories to audit (e.g. `firewall,encryption`) |
 | `--dry-run` | — | List check modules that would run without executing them |
+| `--fix` | — | Print a copy-paste-ready PowerShell command for each failing/warning check |
 | `--verbose` | — | Show detailed output for every check, including passes |
 | `--no-color` | — | Disable Rich color formatting (useful for piping or CI) |
 | `--log-level` | `LEVEL` | Internal logging verbosity: `DEBUG`, `INFO`, `WARNING` (default), `ERROR` |
@@ -38,13 +39,13 @@ All options are optional. Running `winposture` with no arguments performs a full
 ### Full audit with terminal output only
 
 ```bash
-winposture
+apotrope
 ```
 
 ### Save an HTML report for a client
 
 ```bash
-winposture --html "C:\Reports\client-name-2026-03-20.html"
+apotrope --html "C:\Reports\client-name-2026-03-20.html"
 ```
 
 Open the HTML file in any browser. It's fully self-contained (no external CSS or JavaScript dependencies) and print-friendly.
@@ -52,15 +53,23 @@ Open the HTML file in any browser. It's fully self-contained (no external CSS or
 ### Save JSON for automation or SIEM ingestion
 
 ```bash
-winposture --json report.json
+apotrope --json report.json
 ```
 
-The JSON includes every `CheckResult` field: category, check name, status, severity, description, details, remediation text, check duration, and CIS Benchmark reference.
+The JSON includes every `CheckResult` field: category, check name, status, severity, description, details, remediation text, the ready-to-paste PowerShell `command`, check duration, and CIS Benchmark reference.
+
+### Copy-paste-ready fixes
+
+```bash
+apotrope --fix
+```
+
+After the standard summary, `--fix` prints a **TOP FIXES** block: for each failing or warning check it shows the finding plus the exact PowerShell command on its own line(s), with nothing else on the command line — select and paste straight into an elevated PowerShell. `--verbose` prints the command under every applicable finding. The same command text appears in the HTML report (with a copy button) and in the JSON `command` field.
 
 ### Audit only specific categories
 
 ```bash
-winposture --category firewall,patching,encryption
+apotrope --category firewall,patching,encryption
 ```
 
 Category names are case-insensitive. See the [Check Reference](Check-Reference) for all category names.
@@ -68,15 +77,15 @@ Category names are case-insensitive. See the [Check Reference](Check-Reference) 
 ### Full detail mode
 
 ```bash
-winposture --verbose
+apotrope --verbose
 ```
 
-In default mode, WinPosture shows a compact summary — pass/fail icons with one-line details for failures. Verbose mode expands every check to show severity, full details, and remediation steps, including checks that passed.
+In default mode, Apotrope shows a compact summary — pass/fail icons with one-line details for failures. Verbose mode expands every check to show severity, full details, and remediation steps, including checks that passed.
 
 ### Script-friendly mode (no color, exit codes)
 
 ```bash
-winposture --no-color --log-level ERROR
+apotrope --no-color --log-level ERROR
 echo Exit code: %ERRORLEVEL%
 ```
 
@@ -85,7 +94,7 @@ Exit code `0` means the score is 70 or above (passing). Exit code `1` means the 
 ### Preview which checks would run
 
 ```bash
-winposture --dry-run
+apotrope --dry-run
 ```
 
 Lists module names and count without executing anything. Useful for verifying category filters or profile configurations.
@@ -99,7 +108,7 @@ Baselines let you track remediation progress over time. The workflow is: scan on
 ### Step 1 — Save a baseline
 
 ```bash
-winposture --baseline baseline.json
+apotrope --baseline baseline.json
 ```
 
 This runs a normal scan and saves the full results as a JSON file.
@@ -111,7 +120,7 @@ Fix the issues identified in the first scan.
 ### Step 3 — Compare
 
 ```bash
-winposture --compare baseline.json
+apotrope --compare baseline.json
 ```
 
 This runs a new scan and then diffs it against the saved baseline. The output categorizes findings as:
@@ -131,19 +140,19 @@ You can combine `--compare` with `--html` or `--json` to also save the current s
 
 ## Custom Profiles
 
-Profiles let you customize WinPosture's behavior without editing source code. This is especially useful for MSP teams who want consistent audit configurations across clients.
+Profiles let you customize Apotrope's behavior without editing source code. This is especially useful for MSP teams who want consistent audit configurations across clients.
 
 ### Profile search order
 
-WinPosture looks for profiles in this order:
+Apotrope looks for profiles in this order:
 
 1. Path supplied by `--profile` flag
-2. `winposture.toml` in the current working directory
-3. `~/.winposture.toml` in the user's home directory
+2. `apotrope.toml` in the current working directory
+3. `~/.apotrope.toml` in the user's home directory
 
 If no profile is found, defaults are used.
 
-### Example `winposture.toml`
+### Example `apotrope.toml`
 
 ```toml
 [profile]
@@ -186,11 +195,11 @@ Flags compose naturally:
 
 ```bash
 # Full audit → HTML + JSON + baseline, verbose output, custom profile
-winposture --html report.html --json report.json --baseline baseline.json --verbose --profile client.toml
+apotrope --html report.html --json report.json --baseline baseline.json --verbose --profile client.toml
 
 # Only firewall checks, compare against last week's baseline
-winposture --category firewall --compare baseline-2026-03-13.json
+apotrope --category firewall --compare baseline-2026-03-13.json
 
 # CI pipeline: silent, exit code only
-winposture --no-color --log-level ERROR --json artifacts/scan.json
+apotrope --no-color --log-level ERROR --json artifacts/scan.json
 ```

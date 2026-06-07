@@ -1,6 +1,6 @@
 # Contributing
 
-WinPosture welcomes contributions — whether that's a new check module, a bug fix, better documentation, or test coverage improvements. This page covers the full workflow from fork to merged PR.
+Apotrope welcomes contributions — whether that's a new check module, a bug fix, better documentation, or test coverage improvements. This page covers the full workflow from fork to merged PR.
 
 ---
 
@@ -9,8 +9,8 @@ WinPosture welcomes contributions — whether that's a new check module, a bug f
 1. **Fork** the repository on GitHub
 2. **Clone** your fork:
    ```bash
-   git clone https://github.com/YOUR-USERNAME/winposture.git
-   cd winposture
+   git clone https://github.com/YOUR-USERNAME/apotrope.git
+   cd apotrope
    ```
 3. **Install** in development mode:
    ```bash
@@ -34,7 +34,7 @@ This is the most common contribution. Each check module is self-contained — yo
 
 ### Step 1 — Create the module file
 
-Create `src/winposture/checks/mycheck.py`:
+Create `src/apotrope/checks/mycheck.py`:
 
 ```python
 """Check: Brief description of what this module audits."""
@@ -43,9 +43,9 @@ from __future__ import annotations
 
 import logging
 
-from winposture.exceptions import WinPostureError
-from winposture.models import CheckResult, Severity, Status
-from winposture.utils import run_powershell, run_powershell_json
+from apotrope.exceptions import ApotropeError
+from apotrope.models import CheckResult, Severity, Status
+from apotrope.utils import run_powershell, run_powershell_json
 
 log = logging.getLogger(__name__)
 
@@ -63,7 +63,7 @@ def run() -> list[CheckResult]:
 
     try:
         data = run_powershell_json("Your-PowerShell-Command | ConvertTo-Json -Compress")
-    except WinPostureError as exc:
+    except ApotropeError as exc:
         return [CheckResult(
             category=CATEGORY,
             check_name="My Check Name",
@@ -92,7 +92,7 @@ def run() -> list[CheckResult]:
 
 ### Step 2 — Register the module
 
-Add the module name to the `MODULES` list in `src/winposture/checks/__init__.py`:
+Add the module name to the `MODULES` list in `src/apotrope/checks/__init__.py`:
 
 ```python
 MODULES: list[str] = [
@@ -107,7 +107,7 @@ This list is only needed for PyInstaller compatibility. The scanner auto-discove
 
 ### Step 3 — Add CIS mapping (if applicable)
 
-If your check maps to a CIS Benchmark control, add an entry in `src/winposture/cis_map.py`:
+If your check maps to a CIS Benchmark control, add an entry in `src/apotrope/cis_map.py`:
 
 ```python
 _PREFIX_MAP: dict[str, str] = {
@@ -123,14 +123,14 @@ The map uses prefix matching, so a single entry like `"BitLocker"` covers dynami
 Create `tests/test_checks/test_mycheck.py`. All tests should mock `subprocess.run` so they run on any OS without actually calling PowerShell:
 
 ```python
-"""Tests for winposture.checks.mycheck."""
+"""Tests for apotrope.checks.mycheck."""
 
 from unittest.mock import patch, MagicMock
 import subprocess
 import json
 
-from winposture.checks import mycheck
-from winposture.models import Status, Severity
+from apotrope.checks import mycheck
+from apotrope.models import Status, Severity
 
 
 def _mock_ps(stdout: str, returncode: int = 0):
@@ -220,10 +220,10 @@ All tests must pass on both Python versions before a PR can be merged.
 
 ## Reporting Security Issues
 
-If you find a security vulnerability in WinPosture, **do not open a public issue**. See [SECURITY.md](https://github.com/hexorcist404/winposture/blob/main/SECURITY.md) for responsible disclosure instructions.
+If you find a security vulnerability in Apotrope, **do not open a public issue**. See [SECURITY.md](https://github.com/hexorcist404/apotrope/blob/main/SECURITY.md) for responsible disclosure instructions.
 
 ---
 
 ## License
 
-By contributing to WinPosture, you agree that your contributions will be licensed under the MIT License.
+By contributing to Apotrope, you agree that your contributions will be licensed under the MIT License.

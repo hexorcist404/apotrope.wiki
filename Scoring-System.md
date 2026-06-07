@@ -1,6 +1,6 @@
 # Scoring System
 
-WinPosture calculates a **0–100 security score** that summarizes your system's posture into a single number. This page explains exactly how that number is derived and what it means.
+Apotrope calculates a **0–100 security score** that summarizes your system's posture into a single number. This page explains exactly how that number is derived and what it means.
 
 ---
 
@@ -41,7 +41,7 @@ The final score is clamped to the range `[0, 100]` — it can never go negative 
 | 60–69 | **D** | Poor | Significant security gaps present |
 | 0–59 | **F** | Critical | Serious misconfiguration — immediate remediation needed |
 
-The passing threshold for exit codes is **70** (grade C or above). A score below 70 causes `winposture` to exit with code `1`.
+The passing threshold for exit codes is **70** (grade C or above). A score below 70 causes `apotrope` to exit with code `1`.
 
 ---
 
