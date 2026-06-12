@@ -78,7 +78,7 @@ apotrope/
 │   ├── icon.ico             # Shield icon for the .exe
 │   └── screenshots/         # Terminal output screenshots for README
 ├── pyproject.toml           # PEP 621 project metadata
-├── build.py                 # PyInstaller build script
+├── build_exe.py             # PyInstaller build script
 ├── CLAUDE.md                # Claude Code project context
 ├── CHANGELOG.md
 ├── SECURITY.md

@@ -109,11 +109,19 @@ See the [Scoring System](Scoring-System) page for the full deduction table and e
 
 ### PyInstaller build fails
 
-Common issues with `python build.py`:
+Common issues with `python build_exe.py`:
 
 **"PyInstaller not found"** — Install it: `pip install pyinstaller`
 
-**"Pillow not found"** (when building with icon) — Install it: `pip install pillow`, or build without the icon: `python build.py --no-icon`
+**"Pillow not found"** (when building with icon) — Install it: `pip install pillow`, or build without the icon: `python build_exe.py --no-icon`
+
+**"[build] FAILED — exe bundles no check modules (--dry-run probe)"** — The build
+succeeded mechanically but the exe contains no check modules, so the build script
+rejects it. PyInstaller's `--collect-submodules` imports `apotrope.checks` in a
+subprocess that must be able to import the package. The build script puts `src/`
+on `PYTHONPATH` automatically; if you still see this, you're likely running an
+older `build_exe.py` (or `build.py`) — update your checkout, or `pip install -e .`
+before building.
 
 **Antivirus flags the .exe** — This is a common false positive with PyInstaller-bundled executables. The .exe bundles a Python interpreter and all dependencies into a single file, which some heuristic AV engines flag as suspicious. You may need to whitelist the output path in your AV software.
 

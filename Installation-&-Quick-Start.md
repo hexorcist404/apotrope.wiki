@@ -91,13 +91,13 @@ pip install pyinstaller pillow
 **Build:**
 
 ```bash
-python build.py
+python build_exe.py
 ```
 
 The executable will be at `dist/apotrope.exe`. To build without the custom shield icon:
 
 ```bash
-python build.py --no-icon
+python build_exe.py --no-icon
 ```
 
 The resulting `.exe` is fully self-contained — all dependencies (Rich, Jinja2, psutil, templates) are bundled inside. You can copy it to a USB drive and run it on any Windows 10/11 or Server 2019/2022 machine without installing anything.
