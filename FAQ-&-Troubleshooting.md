@@ -44,6 +44,21 @@ The EOL lookup table is in `src/apotrope/checks/os_info.py`. It's a hardcoded di
 
 ## Troubleshooting
 
+### "The term 'apotrope.exe' is not recognized as the name of a cmdlet..."
+
+You're in PowerShell, which deliberately doesn't run programs from the current
+folder by bare name (so a malicious local file can't shadow a real command).
+Prefix the command with `.\`:
+
+```powershell
+.\apotrope.exe
+```
+
+This works in Command Prompt too. (Classic Command Prompt also accepts plain
+`apotrope.exe`.) If instead you get a *different* "not recognized" error after
+`pip install apotrope`, your Python Scripts directory probably isn't on PATH —
+reinstall Python with "Add Python to PATH" checked.
+
 ### "X check(s) could not complete. Run as Administrator for full results."
 
 This message appears when one or more checks returned `Status.ERROR`, usually because they require elevated privileges. Right-click your terminal and select "Run as Administrator", then run the scan again.
