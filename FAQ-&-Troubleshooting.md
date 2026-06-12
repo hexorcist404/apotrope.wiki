@@ -57,7 +57,8 @@ Prefix the command with `.\`:
 This works in Command Prompt too. (Classic Command Prompt also accepts plain
 `apotrope.exe`.) If instead you get a *different* "not recognized" error after
 `pip install apotrope`, your Python Scripts directory probably isn't on PATH —
-reinstall Python with "Add Python to PATH" checked.
+run `python -m apotrope` instead, or reinstall Python with "Add Python to
+PATH" checked.
 
 ### "X check(s) could not complete. Run as Administrator for full results."
 
