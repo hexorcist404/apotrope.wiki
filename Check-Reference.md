@@ -1,6 +1,6 @@
 # Check Reference
 
-Apotrope performs **53+ individual checks** across **14 categories**. This page documents every check: what it examines, why it matters, how it's scored, and the CIS Benchmark control it maps to (where applicable).
+Apotrope performs **50+ individual checks** across **14 categories**. The exact number is machine-dependent (typically 52–56) — firewall profiles, BitLocker drives, and RDP sub-checks are enumerated per system, so a default-secure box reports fewer than one with RDP enabled or multiple fixed drives. This page documents every check: what it examines, why it matters, how it's scored, and the CIS Benchmark control it maps to (where applicable).
 
 Checks marked with 🔒 require **Administrator** privileges. When running without admin, these checks are skipped and an INFO result is recorded instead.
 

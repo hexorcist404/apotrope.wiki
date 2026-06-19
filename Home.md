@@ -29,7 +29,7 @@ No cloud connectivity required. No installation needed. No system changes made. 
 - **License:** MIT
 - **Python:** 3.12+
 - **Platforms:** Windows 10, Windows 11, Windows Server 2019, Windows Server 2022
-- **Checks:** 53+ individual checks across 14 categories
+- **Checks:** 50+ individual checks across 14 categories (machine-dependent, typically 52–56)
 - **Tests:** 511 tests across 20 test files
 - **Output:** Rich terminal display, self-contained HTML report, JSON export
 
