@@ -172,7 +172,7 @@ class TestMyCheck:
 pytest tests/ -q
 ```
 
-All 511+ tests must pass before submitting a PR.
+All 752 tests must pass before submitting a PR.
 
 ---
 

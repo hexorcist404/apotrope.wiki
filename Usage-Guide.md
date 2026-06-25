@@ -25,7 +25,7 @@ All options are optional. Running `apotrope` with no arguments performs a full a
 | `--profile` | `FILE` | Load a custom check profile from a TOML file |
 | `--category` | `CATS` | Comma-separated list of categories to audit (e.g. `firewall,encryption`) |
 | `--dry-run` | — | List check modules that would run without executing them |
-| `--fix` | — | Print a copy-paste-ready PowerShell command for each failing/warning check |
+| `--fix` | — | *Deprecated (0.1.7+).* No-op kept for script compatibility — fixes are shown by default |
 | `--verbose` | — | Show detailed output for every check, including passes |
 | `--no-color` | — | Disable Rich color formatting (useful for piping or CI) |
 | `--log-level` | `LEVEL` | Internal logging verbosity: `DEBUG`, `INFO`, `WARNING` (default), `ERROR` |
@@ -58,13 +58,15 @@ apotrope --json report.json
 
 The JSON includes every `CheckResult` field: category, check name, status, severity, description, details, remediation text, the ready-to-paste PowerShell `command`, check duration, and CIS Benchmark reference.
 
-### Copy-paste-ready fixes
+### Copy-paste-ready fixes (shown by default)
 
 ```bash
-apotrope --fix
+apotrope
 ```
 
-After the standard summary, `--fix` prints a **TOP FIXES** block: for each failing or warning check it shows the finding plus the exact PowerShell command on its own line(s), with nothing else on the command line — select and paste straight into an elevated PowerShell. `--verbose` prints the command under every applicable finding. The same command text appears in the HTML report (with a copy button) and in the JSON `command` field.
+Every category with failing or warning checks gets its own box listing each finding, a plain-English fix, and the exact PowerShell command on its own line(s) — select and paste straight into an elevated PowerShell. No flag is needed; this triage view is the default terminal output. `--verbose` shows the same boxes for every category and check, passing ones included. The same command text appears in the HTML report (with a copy button) and in the JSON `command` field.
+
+> **Note:** `--fix` is retired as of 0.1.7 and kept only as a hidden no-op so existing scripts don't error — remediation is shown by default now.
 
 ### Audit only specific categories
 

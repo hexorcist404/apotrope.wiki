@@ -18,7 +18,7 @@ No. Apotrope runs entirely offline. It makes no network requests, no telemetry c
 
 ### What Windows versions are supported?
 
-Windows 10, Windows 11, Windows Server 2019, and Windows Server 2022. The tool requires PowerShell 5.1 (included in all supported Windows versions) and uses `Get-CimInstance` rather than the deprecated `Get-WmiObject`.
+Windows 10, Windows 11, Windows Server 2016, Windows Server 2019, and Windows Server 2022. The tool requires PowerShell 5.1 (included in all supported Windows versions) and uses `Get-CimInstance` rather than the deprecated `Get-WmiObject`.
 
 ### Can I run it on Linux or macOS?
 

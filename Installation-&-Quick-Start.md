@@ -100,7 +100,7 @@ The executable will be at `dist/apotrope.exe`. To build without the custom shiel
 python build_exe.py --no-icon
 ```
 
-The resulting `.exe` is fully self-contained — all dependencies (Rich, Jinja2, psutil, templates) are bundled inside. You can copy it to a USB drive and run it on any Windows 10/11 or Server 2019/2022 machine without installing anything.
+The resulting `.exe` is fully self-contained — all dependencies (Rich, Jinja2, psutil, templates) are bundled inside. You can copy it to a USB drive and run it on any Windows 10/11 or Server 2016/2019/2022 machine without installing anything.
 
 ---
 
@@ -108,7 +108,7 @@ The resulting `.exe` is fully self-contained — all dependencies (Rich, Jinja2,
 
 | Requirement | Details |
 |-------------|---------|
-| **OS** | Windows 10, Windows 11, Windows Server 2019, Windows Server 2022 |
+| **OS** | Windows 10, Windows 11, Windows Server 2016, Windows Server 2019, Windows Server 2022 |
 | **Python** (pip install only) | 3.12 or newer |
 | **Privileges** | Standard user (limited scan) or Administrator (full scan) |
 | **Network** | Not required — Apotrope runs entirely offline |
@@ -127,7 +127,7 @@ apotrope --version
 Should output:
 
 ```
-apotrope 0.1.6
+apotrope 0.1.9
 ```
 
 To see what checks would run without actually executing them:
