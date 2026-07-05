@@ -16,6 +16,18 @@ No, but you'll get a more complete picture with admin. Without elevation, Apotro
 
 No. Apotrope runs entirely offline. It makes no network requests, no telemetry calls, and no license checks. You can run it on an air-gapped machine.
 
+### Why does SmartScreen (or my antivirus) warn about the exe?
+
+The exe is not yet Authenticode-signed (no code-signing certificate yet), so Windows SmartScreen shows an "unrecognized app" warning on first run. PyInstaller-packaged executables also sometimes trip antivirus machine-learning heuristics, so a couple of generic detections on VirusTotal are expected for this class of binary.
+
+Since v0.1.10 every release exe is built and attested by GitHub Actions, so you can prove your download came from this repo's CI:
+
+```bash
+gh attestation verify apotrope.exe --repo hexorcist404/apotrope
+```
+
+See ["Verify Your Download"](https://github.com/hexorcist404/apotrope#verify-your-download) in the README for the full steps (SHA-256 hashes, `pip install apotrope` as the audit-friendly channel).
+
 ### What Windows versions are supported?
 
 Windows 10, Windows 11, Windows Server 2016, Windows Server 2019, and Windows Server 2022. The tool requires PowerShell 5.1 (included in all supported Windows versions) and uses `Get-CimInstance` rather than the deprecated `Get-WmiObject`.

@@ -118,6 +118,8 @@ The resulting `.exe` is fully self-contained — all dependencies (Rich, Jinja2,
 
 ## Verifying It Works
 
+> **Verifying the download itself** (SHA-256, build provenance): see ["Verify Your Download"](https://github.com/hexorcist404/apotrope#verify-your-download) in the README. Since v0.1.10, release exes are built and cryptographically attested by GitHub Actions CI.
+
 After installation, a quick smoke test:
 
 ```bash
@@ -127,7 +129,7 @@ apotrope --version
 Should output:
 
 ```
-apotrope 0.1.9
+apotrope 0.1.10
 ```
 
 To see what checks would run without actually executing them:
