@@ -220,8 +220,9 @@ Catches common hardening gaps that don't fit neatly into other categories.
 
 Checks that include a `cis_reference` field map to a specific control in the CIS Microsoft Windows Benchmark. Apotrope automatically selects the correct benchmark version at scan time:
 
-- **Windows 11 / Server 2022** -> CIS Microsoft Windows 11 Enterprise Benchmark **v5.0.0**
-- **Windows 10 / Server 2019** -> CIS Microsoft Windows 10 Enterprise Benchmark **v4.0.0**
+- **Windows 11** -> CIS Microsoft Windows 11 Enterprise Benchmark **v5.0.0**
+- **Windows 10** -> CIS Microsoft Windows 10 Enterprise Benchmark **v4.0.0**
+- **Windows Server 2016 / 2019 / 2022** -> CIS Microsoft Windows 10 Enterprise Benchmark **v4.0.0**, applied as a best-effort baseline (the report carries a caveat noting the approximation)
 
 The OS is detected from the build number: builds below 22000 are treated as Windows 10; builds 22000 and above are Windows 11. Between v4.0.0 and v5.0.0, several Administrative Template sections were renumbered (notably Defender moved from 18.10.43 to 18.10.42, PowerShell from 18.10.87 to 18.10.88, WinRM from 18.10.89 to 18.10.90, and Windows Update from 18.10.93 to 18.10.94).
 

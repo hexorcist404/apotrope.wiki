@@ -42,7 +42,7 @@ Those are full vulnerability scanners that probe for known CVEs, test network se
 
 ### What's the relationship to CIS Benchmarks?
 
-Apotrope maps many of its checks to specific CIS Microsoft Windows Benchmark control IDs. Apotrope automatically selects the correct version at scan time: CIS Microsoft Windows 11 Enterprise Benchmark v5.0.0 for Windows 11/Server 2022, and CIS Microsoft Windows 10 Enterprise Benchmark v4.0.0 for Windows 10/Server 2019. These references are approximate. They should not be treated as a formal compliance certification — always verify against the current official benchmark for your specific OS version and edition.
+Apotrope maps many of its checks to specific CIS Microsoft Windows Benchmark control IDs. Apotrope automatically selects the correct version at scan time: CIS Microsoft Windows 11 Enterprise Benchmark v5.0.0 for Windows 11, and CIS Microsoft Windows 10 Enterprise Benchmark v4.0.0 for Windows 10. Windows Server 2016, 2019, and 2022 use the Windows 10 v4.0.0 baseline as a best-effort approximation (the report flags this with a caveat). These references are approximate. They should not be treated as a formal compliance certification — always verify against the current official benchmark for your specific OS version and edition.
 
 ### Can I use Apotrope commercially / at work / for clients?
 

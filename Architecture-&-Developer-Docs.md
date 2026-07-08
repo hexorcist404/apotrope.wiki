@@ -250,7 +250,7 @@ On normal Python installs, the scanner uses `pkgutil.iter_modules` to find all n
 
 ### CIS reference application
 
-`cis_map.py` maintains a prefix-matching dictionary. A check named "BitLocker — C:" matches the prefix "BitLocker" and gets the reference "CIS 18.9.11.1.1". This handles dynamically-named checks (like per-drive BitLocker results) with a single map entry.
+`cis_map.py` maintains a prefix-matching dictionary. A check named "BitLocker — C:" matches the prefix "BitLocker" and gets the reference "CIS 18.10.10". This handles dynamically-named checks (like per-drive BitLocker results) with a single map entry.
 
 ---
 
