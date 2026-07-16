@@ -101,7 +101,7 @@ checks = ["Slow Check Name"]
 
 The HTML report is self-contained with no external dependencies, so it should render in any modern browser. If the CSS gauge or collapsible sections aren't working, check that:
 - You're opening the file directly in a browser (not in a restricted viewer)
-- JavaScript isn't blocked (the report is mostly CSS, but `<details>` elements need browser support)
+- JavaScript isn't blocked — the redesigned report uses JavaScript for the collapsible finding rows, the status-pill filters, and the search box (it no longer relies on `<details>` elements), so scripting must be enabled for these to work
 - The file wasn't truncated during copy/transfer
 
 ### Score seems too high (or too low)

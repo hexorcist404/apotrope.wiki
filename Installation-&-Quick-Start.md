@@ -129,7 +129,7 @@ apotrope --version
 Should output:
 
 ```
-apotrope 0.1.11
+apotrope 0.1.12
 ```
 
 To see what checks would run without actually executing them:

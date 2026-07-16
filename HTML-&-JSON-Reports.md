@@ -1,6 +1,6 @@
 # HTML & JSON Reports
 
-Apotrope can produce two types of file output alongside the terminal display: a self-contained HTML report (ideal for sharing with clients or printing) and a JSON export (ideal for automation, SIEM ingestion, or programmatic analysis).
+Apotrope can produce three types of file output alongside the terminal display: a self-contained HTML report (ideal for sharing with clients or printing), a JSON export (ideal for automation, SIEM ingestion, or programmatic analysis), and a plain-English executive report via `--exec-report FILE` (a print-first "Security Posture Assessment" for decision-makers, which the technical `--html` report links to).
 
 ---
 
@@ -18,11 +18,11 @@ The HTML report is a single, self-contained file — no external CSS, no JavaScr
 
 **Executive summary** — Scan metadata (hostname, OS version, scan date/time, duration) and the overall 0–100 score with its letter grade. The passed / failed / warnings / info counters are buttons: click one (or focus it and press Enter) to jump to the results with the matching filter applied.
 
-**Result distribution & category scores** — A donut chart of the PASS / FAIL / WARN / INFO mix, plus a score bar for each of the 14 categories.
+**Result distribution & category scores** — A donut chart of the PASS / FAIL / WARN / INFO mix, plus a numeric N/100 score for each of the 14 categories.
 
 **Top issues** — A prioritized remediation list of every failing check, sorted by severity (CRITICAL first), each with its severity chip, category, plain-English fix, and CIS Benchmark reference.
 
-**Results by category** — One section per category with a row per check. FAIL and WARN rows start expanded; PASS and INFO rows start collapsed. Click a row header to toggle it, or use the EXPAND ALL / COLLAPSE controls; the results toolbar also has status filter tabs (ALL / PASS / FAIL / WARN / INFO) and a text search. Expanded rows show what was checked, what was found, and the CIS mapping; failing checks add a labeled "Windows PowerShell · run as Administrator" code block with a copy button that copies only the command, plus a caution note (commands run elevated and can change system settings).
+**Results by category** — One section per category with a row per check. FAIL and WARN rows start expanded; PASS and INFO rows start collapsed. Click a row header to toggle it, or use the EXPAND ALL / COLLAPSE controls; the results toolbar also has status filter tabs (ALL / PASS / FAIL / WARN / INFO) and a text search. Expanded rows show what was checked, what was found, and the CIS mapping; failing checks add a cyan "Elevated PowerShell" remediation console with a copy button that copies only the command, plus a caution note (commands run elevated and can change system settings).
 
 **Footer** — Version stamp, timestamp, a sharing warning (the report embeds the host's name, account names, services, and configuration — review before sharing it outside your organization), and a disclaimer noting the report is informational and does not constitute a complete security assessment.
 

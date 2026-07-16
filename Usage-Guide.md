@@ -20,6 +20,7 @@ All options are optional. Running `apotrope` with no arguments performs a full a
 |------|----------|-------------|
 | `--html` | `FILE` | Save a self-contained HTML report to the specified path |
 | `--json` | `FILE` | Save a JSON report to the specified path |
+| `--exec-report` | `FILE` | Save a plain-English "Security Posture Assessment" executive report (print-first HTML for decision-makers). The technical `--html` report links to it. |
 | `--baseline` | `FILE` | Save the current scan as a JSON baseline for future comparisons |
 | `--compare` | `FILE` | Compare the current scan against a previously saved baseline |
 | `--profile` | `FILE` | Load a custom check profile from a TOML file |

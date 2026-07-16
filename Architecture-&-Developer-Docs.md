@@ -73,7 +73,7 @@ apotrope/
 │       └── updates.py       # Windows Update status, pending updates
 ├── templates/
 │   └── report.html.j2      # Jinja2 HTML report template
-├── tests/                   # 787 tests across 25 files
+├── tests/                   # test suite mirroring the source modules
 ├── assets/
 │   ├── icon.ico             # Shield icon for the .exe
 │   └── screenshots/         # Terminal output screenshots for README
@@ -310,7 +310,7 @@ Profile transforms are applied *after* all checks have run and CIS references ha
 
 ## Testing Strategy
 
-All 787 tests run on any OS (Linux, macOS, Windows) by mocking `subprocess.run` in `conftest.py`. Tests never actually call PowerShell — they inject realistic PowerShell output strings and verify that check modules parse them correctly.
+The entire test suite runs on any OS (Linux, macOS, Windows) by mocking `subprocess.run` in `conftest.py`. Tests never actually call PowerShell — they inject realistic PowerShell output strings and verify that check modules parse them correctly.
 
 Test files mirror the source structure:
 
